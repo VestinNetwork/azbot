@@ -23,3 +23,10 @@ Motion: scan-pulse.svg, quote-route.svg.
 - [ ] Explicit product-owner approval of logo/design
 ## Decision
 AZ-002 source work and export automation are implemented. AZ-002 remains IN_REVIEW, not DONE. Coding remains prohibited until separate AZ-003 approval.
+
+## 2026-12-09 CI diagnosis update
+- Runs 48329190684, 48329793341, 48330441854 and 48330509664 all failed.
+- Job 148397395951 from run 48330509664 had zero allocated runner (runner_id=0), blank runner_name and steps=[]. These failures occurred before any script step started and cannot establish whether SVG validation or image rendering works.
+- One check annotation exists but cannot be retrieved by current GitHub connector. Account billing, Actions policy and platform incident remain possible; exact account root cause NOT VERIFIED.
+- Infrastructure blocker: https://github.com/VestinNetwork/azbot/issues/2
+- Do not report image exports as generated or tested until successful local render or CI artifact is observed.
