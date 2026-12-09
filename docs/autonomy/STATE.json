@@ -15,29 +15,32 @@
     "AZ-002-SOURCE-ASSETS",
     "AZ-002-ASSET-EXPORT-PIPELINE"
   ],
-  "in_progress": [],
+  "in_progress": [
+    "AZ-002-CI-VERIFY"
+  ],
   "blocked": [
     {
       "id": "AZ-002",
-      "reason": "Raster export workflow exists; CI run, browser image inspection, exports and owner visual approval pending"
+      "reason": "Asset export GitHub Actions is failing; detailed job logs unavailable through connector; source asset owner review and raster export not yet verified"
     },
     {
       "id": "AZ-003",
-      "reason": "Product owner must explicitly approve plan before coding"
+      "reason": "Explicit owner approval required before implementation"
     }
   ],
-  "next_task": "AZ-002-CI-VERIFY",
+  "next_task": "AZ-002-CI-DEBUG",
   "evidence": {
     "AZ-000": "main README initial commit 5ee36d41b429c30ad545ac8e4e24ecfa2906ce7e",
     "AZ-001": "planning branch commit 738b9d26986beb324e606e4f1ebc7a2d82c3da39 contains documents, ADRs and SVG assets",
     "AZ-002-SOURCE-ASSETS": "commit 8e783ccbbfd15b20fa0708c8e41f8159a28db85c adds SVG source variants, hero/risk illustrations, semantic icons, motion and QA",
-    "AZ-002-ASSET-EXPORT-PIPELINE": "scripts/export_brand_assets.py and .github/workflows/brand-assets.yml; manual CI verification pending"
+    "AZ-002-ASSET-EXPORT-PIPELINE": "scripts/export_brand_assets.py and .github/workflows/brand-assets.yml; manual CI verification pending",
+    "AZ-002-CI-DEBUG": "GitHub Actions runs 48329190684 and 48329793341 failed; SVG validator fixed commit 9288906111255835d9a5168c6919061a4ad033f3; tests added commit 86f0f273aabdbbbb9153126084aff01e3ccdf9c5"
   },
   "tests": {
     "planning": "Documentation and asset files committed; full manual review pending",
     "code": "NOT_RUN",
     "deployment": "NOT_RUN",
-    "visual": "Export script and QA workflow authored; CI result NOT_VERIFIED; visual/browser QA NOT_RUN"
+    "visual": "GitHub Actions FAILED on prior runs. Updated validator and 5 security unit tests committed; latest workflow run for tests not yet observed. Raster and browser QA NOT_VERIFIED."
   },
-  "notes": "Next LANJUT: verify Actions render artifact, inspect output, attach raster files if possible, close asset review only with explicit owner approval. Keep planning_approved=false."
+  "notes": "Next LANJUT: inspect Actions failure details at https://github.com/VestinNetwork/azbot/actions, repair workflow and confirm green run/artifact; do not assert export success. Approval for brand and coding still outstanding."
 }
