@@ -37,3 +37,9 @@ This branch is a provisional isolated implementation response to operator's inst
 
 ## Next work
 Move to strict TypeScript monorepo, replace in-memory ledger with PostgreSQL, add authenticated API and event/outbox; maintain all paper-only defaults.
+
+## Second slice: strategy signal
+- `packages/core/strategy-engine.mjs` evaluates TAKE_PROFIT, STOP_LOSS and TRAILING_STOP against manually supplied simulated prices, using integer arithmetic.
+- `POST /api/v1/paper/strategy/evaluate` returns a signal only; it does NOT execute a trade or subscribe to a market price.
+- `tests/strategy-engine.test.mjs` includes boundary and adverse scenario fixtures.
+- GitHub workflow `.github/workflows/paper-foundation.yml` added; successful runner execution NOT_YET_VERIFIED because issue #2 persists.
