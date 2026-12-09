@@ -31,4 +31,4 @@ Logo/one-line description; Product, Resources, Legal, Status, Contact. Risk warn
 ## Copy and visual rules
 Do not promise "risk-free", fastest on chain, or "guaranteed returns". All numerical illustrations labeled hypothetical. Localize Indonesian then English. SEO metadata and OG share use assets/brand, no fake stats.
 ## Asset IDs
-brand/logo-primary.svg, brand/logo-mark.svg, hero/solana-terminal-concept, icons/ca-scan, icons/risk, icons/swap, icons/position, icons/exit, illustrations/trade-flow, social/og-cover.
+brand/logo-primary.svg, brand/logo-mark.svg, assets/hero/landing-terminal.svg, assets/icons/ca-scan.svg, assets/icons/risk-shield.svg, assets/icons/route-swap.svg, assets/icons/position-chart.svg, assets/icons/exit-target.svg, assets/illustrations/trading-flow.svg, assets/social/og-cover.svg.

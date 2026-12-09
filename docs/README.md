@@ -17,3 +17,9 @@ Status: PROPOSED / PLANNING (2026-12-09). No real trades authorized.
 Requirements: PRD > ADRs > architecture > backlog. Security and human-approval constraints override all automation. Any ambiguity is logged as a decision; never silently loosen safety constraints. Documentation first, then explicit planning approval before implementation.
 ## Naming
 AZBOT is the working brand. Main site /app /admin and /api are route placeholders; choose DNS domains only after owner supplies them. No token is issued by default.
+
+## Planning review
+- `PLANNING-REVIEW-PACKET.md` complete signoff checklist and design review index
+- `UX-ACCEPTANCE-MATRIX.md` testable requirements for every surface and device
+- `DECISION-REGISTER.md` human-owned unresolved decisions
+- `approvals/PLANNING-SIGNOFF.md` unsigned signoff template
