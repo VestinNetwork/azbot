@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import io
 import json
-import re
 from pathlib import Path
 from defusedxml import ElementTree as ET
 import cairosvg
@@ -32,19 +31,29 @@ SOURCES = {
    ("assets/illustrations/token-risk.webp", 1200, 900, "WEBP"),
  ],
 }
-FORBIDDEN = re.compile(
- r"<\\s*(?:script|foreignObject|iframe|image|use)\\b|"
- r"(?:https?:|data:|javascript:|file:|@import|url\\s*\\(\\s*['\\\"]?(?:https?:|file:))",
- re.IGNORECASE,
-)
+FORBIDDEN_ELEMENTS = {"script", "foreignObject", "iframe", "image", "use"}
+FORBIDDEN_SCHEMES = ("http:", "https:", "data:", "javascript:", "file:")
+
+def assert_safe_elements(element, path: str):
+ local = element.tag.rsplit("}", 1)[-1]
+ if local.lower() in {tag.lower() for tag in FORBIDDEN_ELEMENTS}:
+  raise ValueError(f"{path}: forbidden SVG element {local}")
+ for key, val in element.attrib.items():
+  attr = key.rsplit("}", 1)[-1].lower()
+  if attr.startswith("on") or attr in ("href", "src"):
+   raise ValueError(f"{path}: forbidden attribute {attr}")
+  low = val.lower()
+  if any(s in low for s in FORBIDDEN_SCHEMES) or "@import" in low or "url(" in low and "url(#" not in low:
+   raise ValueError(f"{path}: external resource reference")
+ for child in element:
+  assert_safe_elements(child, path)
 
 def validate_svg(data: bytes, path: str) -> dict:
  if len(data) > 1024 * 1024:
   raise ValueError(f"{path}: oversized SVG")
  txt = data.decode("utf-8")
- if FORBIDDEN.search(txt):
-  raise ValueError(f"{path}: disallowed external/embed/executable content")
  root = ET.fromstring(data)
+ assert_safe_elements(root, path)
  if not root.tag.endswith("svg") or not root.get("viewBox"):
   raise ValueError(f"{path}: missing SVG root/viewBox")
  if not (root.get("aria-label") or root.find("{http://www.w3.org/2000/svg}title") is not None):
