@@ -9,8 +9,8 @@
   "scripts": {
     "dev:api": "node apps/api/server.mjs",
     "dev:web": "node apps/web/server.mjs",
-    "test": "node --test tests/paper-engine.test.mjs tests/api-contract.test.mjs",
-    "check": "node --check apps/api/server.mjs && node --check apps/web/server.mjs && node --check packages/core/paper-engine.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "node --check apps/api/server.mjs && node --check apps/web/server.mjs && node --check apps/web/app.js && node --check packages/core/paper-engine.mjs && node --check packages/core/strategy-engine.mjs",
     "qa": "npm run check && npm test"
   },
   "description": "AZBOT isolated paper-only engineering foundation; no Solana live execution"
