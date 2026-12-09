@@ -10,28 +10,29 @@
   "updated_at": "2026-12-09",
   "branch": "planning/azbot-product-blueprint",
   "completed": [
-    "AZ-000"
-  ],
-  "in_progress": [
+    "AZ-000",
     "AZ-001"
   ],
+  "in_progress": [],
   "blocked": [
     {
       "id": "AZ-002",
-      "reason": "visual identity pending owner review"
+      "reason": "visual identity needs owner review; initial SVG vectors and concept PNG exist"
     },
     {
       "id": "AZ-003",
-      "reason": "explicit product owner approval required before coding"
+      "reason": "human signoff of PRD, architecture, design and scope required before coding"
     }
   ],
-  "next_task": "AZ-001",
+  "next_task": "AZ-002",
   "evidence": {
-    "AZ-000": "main README initial commit 5ee36d41b429c30ad545ac8e4e24ecfa2906ce7e"
+    "AZ-000": "main README initial commit 5ee36d41b429c30ad545ac8e4e24ecfa2906ce7e",
+    "AZ-001": "planning branch commit 738b9d26986beb324e606e4f1ebc7a2d82c3da39 contains documents, ADRs and SVG assets"
   },
   "tests": {
-    "planning": "document review pending",
-    "code": "NOT_RUN"
+    "planning": "Documentation and asset files committed; full manual review pending",
+    "code": "NOT_RUN",
+    "deployment": "NOT_RUN"
   },
-  "notes": "Check branch contents and PR before assuming files exist; update checkpoint after verifying commit."
+  "notes": "Next LANJUT in planning mode should refine brand/visual assets and request plan approval; do not start engine code until approved. Generated PNG concept exists only as conversation attachment, not committed."
 }
