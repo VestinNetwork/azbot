@@ -1,0 +1,57 @@
+{
+  "project": "AZBOT",
+  "repository": "VestinNetwork/azbot",
+  "phase": "P1-PROVISIONAL-PAPER-FOUNDATION",
+  "mode": "isolated-dev-only",
+  "execution_mode": "paper-only",
+  "live_trading_enabled": false,
+  "mainnet_deployment_authorized": false,
+  "planning_approved": false,
+  "updated_at": "2026-12-09",
+  "branch": "implementation/paper-foundation",
+  "completed": [
+    "AZ-000",
+    "AZ-001",
+    "AZ-002-SOURCE-ASSETS",
+    "AZ-002-ASSET-EXPORT-PIPELINE",
+    "AZ-002-REVIEW-PACKET-PREPARED",
+    "AZ-004-IMPLEMENTATION-SPEC-AUDIT",
+    "AZ-101-PAPER-PREVIEW-SCAFFOLD",
+    "AZ-102-PAPER-RISK-STRATEGY-SIGNAL"
+  ],
+  "in_progress": [],
+  "blocked": [
+    {
+      "id": "AZ-101-VERIFY-NATIVE-TESTS",
+      "reason": "GitHub Actions runner zero-step failure, local execution evidence missing. Need run npm run qa on actual repo"
+    },
+    {
+      "id": "AZ-002",
+      "reason": "Raster exports and brand review pending, Actions issue #2"
+    },
+    {
+      "id": "AZ-003",
+      "reason": "Planning PR #1 has no owner approval; implementation PR #3 must remain draft"
+    }
+  ],
+  "next_task": "AZ-101-VERIFY-NATIVE-TESTS",
+  "evidence": {
+    "AZ-000": "main README initial commit 5ee36d41b429c30ad545ac8e4e24ecfa2906ce7e",
+    "AZ-001": "planning branch commit 738b9d26986beb324e606e4f1ebc7a2d82c3da39 contains documents, ADRs and SVG assets",
+    "AZ-002-SOURCE-ASSETS": "commit 8e783ccbbfd15b20fa0708c8e41f8159a28db85c adds SVG source variants, hero/risk illustrations, semantic icons, motion and QA",
+    "AZ-002-ASSET-EXPORT-PIPELINE": "scripts/export_brand_assets.py and .github/workflows/brand-assets.yml; manual CI verification pending",
+    "AZ-002-CI-DEBUG": "GitHub Actions runs 48329190684 and 48329793341 failed; SVG validator fixed commit 9288906111255835d9a5168c6919061a4ad033f3; tests added commit 86f0f273aabdbbbb9153126084aff01e3ccdf9c5",
+    "AZ-002-CI-ROOT-CAUSE-CLASS": "run 48330509664 job 148397395951 metadata: runner_id=0, runner_name empty, steps=[]; classified pre-runner dispatch failure, not exporter code failure; issue #2",
+    "AZ-002-REVIEW-PACKET-PREPARED": "docs/PLANNING-REVIEW-PACKET.md, UX-ACCEPTANCE-MATRIX.md, DECISION-REGISTER.md and unsigned approvals/PLANNING-SIGNOFF.md committed on planning branch",
+    "AZ-004-IMPLEMENTATION-SPEC-AUDIT": "docs/EVENT-CATALOG.md, docs/FAILURE-MODE-MATRIX.md, docs/IMPLEMENTATION-WORKPACKAGES.md, docs/TRACEABILITY-AUDIT.md",
+    "AZ-101-PAPER-PREVIEW-SCAFFOLD": "PR #3 commit 8fd9fbdd9c3de156b572142dd31e5fdcd50f0efc: loopback paper engine API web dashboard and tests",
+    "AZ-102-PAPER-RISK-STRATEGY-SIGNAL": "commit 4caa38969824a9c11b9fcffc6c5969a31b3025be: paper exit signal evaluator and tests"
+  },
+  "tests": {
+    "planning": "Specification traceability audit documented; runtime test NOT_RUN; operator approval pending",
+    "code": "NOT_RUN; native test files and syntax CI workflow authored, runner unavailable",
+    "deployment": "NOT_RUN",
+    "visual": "BLOCKED_BY_CI_RUNNER: no steps executed (runner_id=0), no raster artifacts verified. No local repo clone available. All visual/browser QA NOT_RUN."
+  },
+  "notes": "User said 'lanjut hingga selesai'. Implement isolated safe paper-only development work without treating generic instruction as approval of brand or real-funds mainnet. Never merge until planning and code signoff. Next: actual repo runtime tests, typed/persistent architecture, asset QA."
+}
