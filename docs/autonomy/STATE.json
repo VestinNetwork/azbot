@@ -12,30 +12,32 @@
   "completed": [
     "AZ-000",
     "AZ-001",
-    "AZ-002-SOURCE-ASSETS"
+    "AZ-002-SOURCE-ASSETS",
+    "AZ-002-ASSET-EXPORT-PIPELINE"
   ],
   "in_progress": [],
   "blocked": [
     {
       "id": "AZ-002",
-      "reason": "SVG design sources committed; PNG/WebP export, visual QA and user brand approval pending"
+      "reason": "Raster export workflow exists; CI run, browser image inspection, exports and owner visual approval pending"
     },
     {
       "id": "AZ-003",
-      "reason": "Explicit owner approval required for move from documentation to coding"
+      "reason": "Product owner must explicitly approve plan before coding"
     }
   ],
-  "next_task": "AZ-002-REVIEW-EXPORT",
+  "next_task": "AZ-002-CI-VERIFY",
   "evidence": {
     "AZ-000": "main README initial commit 5ee36d41b429c30ad545ac8e4e24ecfa2906ce7e",
     "AZ-001": "planning branch commit 738b9d26986beb324e606e4f1ebc7a2d82c3da39 contains documents, ADRs and SVG assets",
-    "AZ-002-SOURCE-ASSETS": "commit 8e783ccbbfd15b20fa0708c8e41f8159a28db85c adds SVG source variants, hero/risk illustrations, semantic icons, motion and QA"
+    "AZ-002-SOURCE-ASSETS": "commit 8e783ccbbfd15b20fa0708c8e41f8159a28db85c adds SVG source variants, hero/risk illustrations, semantic icons, motion and QA",
+    "AZ-002-ASSET-EXPORT-PIPELINE": "scripts/export_brand_assets.py and .github/workflows/brand-assets.yml; manual CI verification pending"
   },
   "tests": {
     "planning": "Documentation and asset files committed; full manual review pending",
     "code": "NOT_RUN",
     "deployment": "NOT_RUN",
-    "visual": "SVG source inspection checklist documented; raster rendering and accessibility contrast tests NOT_RUN"
+    "visual": "Export script and QA workflow authored; CI result NOT_VERIFIED; visual/browser QA NOT_RUN"
   },
-  "notes": "Next LANJUT: export high quality PNG/WebP from SVG assets if binary upload supported, perform visual QA and seek owner design approval. Do not mark main AZ-002 done until QA and signoff. No trading code before AZ-003 approval."
+  "notes": "Next LANJUT: verify Actions render artifact, inspect output, attach raster files if possible, close asset review only with explicit owner approval. Keep planning_approved=false."
 }
